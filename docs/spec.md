@@ -207,6 +207,13 @@ does after an edit, or bytes that do not match `sha256`, it resolves the
 location in the revision the end names or reports it unresolved, never in what
 `uri` serves now.
 
+One case differs. When an end has no `version` and its `uri` is a relative
+reference into the Git repository that holds the annotation's file, the end
+means the document at the same commit as that file. A project that commits
+annotations of its own files, such as a Lean project with an `annotations/`
+folder, leaves `version` out and keeps its annotations true as its files
+change.
+
 `sha256` is 64 lowercase hex digits. Whether the local copy matches it, and
 whether the revision still exists, is for tools to check. It hashes the one
 file that `uri` names, for `latex` the root file alone, so a `lean` end, whose
@@ -347,7 +354,9 @@ The end's `version` is a release tag, such as Mathlib's `v4.33.0`, or the full
 commit, as a Git object ID of 40 lowercase hex digits, or 64 in a SHA-256
 repository. It should not be a branch, which moves. A tag reads better, but it
 can be moved and not every revision has one, so a producer that needs the exact
-tree gives the commit.
+tree gives the commit. Annotations committed in the project they name give its
+root as a relative path, such as `..`, and leave `version` out: each end then
+means the commit that holds its annotation, as in [Ends](#ends).
 
 `declaration` is the fully qualified name of a declaration, as Lean prints it
 in the declaration's own module. Validation does not parse it. A name survives
@@ -366,11 +375,10 @@ in that module, the declaration wins.
 `lines` requires `module` and selects [lines](#lines) of the module's file.
 With a module alone, `lines` is how an end selects an item with no name. This
 end selects the `example` that starts on line 12 of a module in the project
-that holds the annotations:
+that holds the annotations, at the commit that holds the annotation:
 
 ```json
-{ "type": "lean", "uri": "..", "version": "<40 hex digits>",
-  "location": { "module": "Notes.Groups", "lines": [12] } }
+{ "type": "lean", "uri": "..", "location": { "module": "Notes.Groups", "lines": [12] } }
 ```
 
 Beside a declaration, `lines` narrows it to the part on those lines, such as a

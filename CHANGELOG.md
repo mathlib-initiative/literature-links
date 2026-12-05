@@ -11,6 +11,12 @@
   `sha256`, and a `lean` end must give `version`; in Lean, `bytes` needs
   `module` and excludes `lines`. The new `BYTES` problem says that a range
   ends at or before its start. Annotations valid under 1.0 stay valid.
+- An end with no `version` whose `uri` is a relative reference into the Git
+  repository that holds the annotation's file now means the document at the
+  same commit as that file. A project that commits annotations of its own
+  files, such as a Lean project, leaves `version` out. Other ends without
+  `version` still mean what `uri` served when the producer wrote them. The
+  schema and the checker do not change.
 
 ## 1.0.2 (2026-11-05)
 
