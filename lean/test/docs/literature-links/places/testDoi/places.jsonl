@@ -1,4 +1,4 @@
-{"subject":[{"title":"Lemma 8.16","location":{"page":41,"quote":{"exact":"is a finite test"}}}],"object":[],"kind":"lemma","extensions":{"com.example.fixture":{"transcription":"Lemma 8.16. Every test is a finite test.","by":null}}}
+{"subject":[{"title":"Lemma 8.16","location":{"page":41,"quote":{"exact":"is a finite test"}},"transcription":"Lemma 8.16. Every test is a finite test."}],"object":[],"kind":"lemma","extensions":{"com.example.fixture":{"by":null}}}
 {"subject":[{"title":"Theorem 7.21"}],"object":[]}
 
 {"subject":[{"title":"Theorem 2.3","location":{"page":3,"rect":[0.1,0.2,0.6,0.15]}},{"type":"html","uri":"https://example.com/errata.html","title":"Theorem 2.3","location":{"fragment":"theorem-2-3"}}],"object":[],"kind":null}

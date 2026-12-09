@@ -251,7 +251,8 @@ footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
     'end.sha256': ': the SHA-256 of the file that ' + code('uri') + ' names',
     'end.identifiers': ', by registry, such as ' + code('wikidata') + ' or ' + code('arxiv'),
     'end.title': 'readable name for the selected content',
-    'end.role': 'how the application uses this end'
+    'end.role': 'how the application uses this end',
+    'end.transcription': 'the text of the selected content, as the document gives it; it selects nothing'
   };
   function value(n, at) {
     var s = shape(n), say = SAY[at] || '';
@@ -271,7 +272,7 @@ footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
 
   // 2. Ends.
   set('ends-lead', 'An end identifies a document or a part of one. Use multiple ends for a passage split across pages.' + exLink('page-split.json'));
-  set('end-table', keyTable(END, 'end.', ['type', 'uri', 'location', 'version', 'sha256', 'citation', 'identifiers', 'junk', 'title', 'role', 'extensions']));
+  set('end-table', keyTable(END, 'end.', ['type', 'uri', 'location', 'version', 'sha256', 'citation', 'identifiers', 'junk', 'title', 'role', 'transcription', 'extensions']));
 
   // 3. Locations, from the end's allOf: fields, value shapes, and the one-of rules.
   var EXAMPLES = { pdf: ['pdf-quote.json'], latex: ['latex-several.jsonl', 'byte-range.json'], html: ['html-quote.json'], lean: ['proof-step.json', 'lean-module-lines.json', 'byte-range.json'],

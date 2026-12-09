@@ -51,9 +51,10 @@ exporter builds with the project's Mathlib and Lean.
 ## Places
 
 A folder of places says where the cited locations are: the copy of the work that was read, its
-hash, the page, a quote. The exporter reads `literature-links/places` beside the BibTeX file,
-`docs/literature-links/places`, or the folder that `--places` names. Each work has a folder
-there, with what its places share in `_defaults.json`:
+hash, the page, a quote and the statement as the work gives it, its `transcription`. The
+exporter reads `literature-links/places` beside the BibTeX file, `docs/literature-links/places`,
+or the folder that `--places` names. Each work has a folder there, with what its places share in
+`_defaults.json`:
 
 ```json
 { "subject": { "type": "pdf", "uri": "https://example.com/reader2001.pdf", "version": "v2",
@@ -64,7 +65,8 @@ there, with what its places share in `_defaults.json`:
 and one place on each line of a file such as `places.jsonl`:
 
 ```json
-{ "subject": [ { "title": "Lemma 8.16", "location": { "page": 41, "quote": { "exact": "is a finite test" } } } ], "object": [] }
+{ "subject": [ { "title": "Lemma 8.16", "location": { "page": 41, "quote": { "exact": "is a finite test" } },
+                "transcription": "Lemma 8.16. Every test is a finite test." } ], "object": [] }
 ```
 
 A citation `[Reader, *A test entry* (Lemma 8.16)][reader2001]` is then exported with this

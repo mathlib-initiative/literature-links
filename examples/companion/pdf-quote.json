@@ -10,7 +10,8 @@
           "prefix": "Theorem 1.4. Let G be a finite group. Then ",
           "suffix": "."
         }
-      }
+      },
+      "transcription": "Theorem 1.4. Let G be a finite group. Then the order of every subgroup of G divides the order of G."
     }
   ],
   "object": [

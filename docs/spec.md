@@ -73,6 +73,7 @@ Each end is an object:
 | `identifiers` | No | Identifiers in other registries, by name |
 | `title` | No | A readable name for the part, such as "Theorem 1.4 (Lagrange)" |
 | `role` | No | How the end takes part in the annotation |
+| `transcription` | No | The text of the part, as the document gives it |
 | `junk` | No | A list of one or more of the end's [junk values](#relation) |
 | `extensions` | No | An object of application data |
 
@@ -232,6 +233,21 @@ arXiv ID, or what the end selects, such as the Wikidata item of a theorem.
 `title` names the part that the end selects, and `citation.title` names the
 work. Applications define the values of `role`, such as `states`, `defines`,
 `uses` or `supports`.
+
+`transcription` is the text of the part that the end selects, as the revision
+that the end names gives it, such as the statement of a theorem copied from a
+PDF, so that a reader can compare the two sides without opening the document.
+It is the producer's copy, with the mathematics written as the producer
+chooses, such as in LaTeX. It selects nothing: unlike a [quote](#html), it is
+never matched against the document, and a consumer finds the part by its
+`location` alone. This end finds Lagrange's theorem on page 7 by a short quote
+and transcribes the whole statement:
+
+```json
+{ "type": "pdf", "uri": "notes.pdf",
+  "location": { "page": 7, "quote": { "exact": "every subgroup of G divides" } },
+  "transcription": "Theorem 1.4. Let G be a finite group. Then the order of every subgroup of G divides the order of G." }
+```
 
 ## Location
 
