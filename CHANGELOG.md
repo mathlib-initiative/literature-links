@@ -24,6 +24,11 @@
   `sha256`, and a `lean` end must give `version`; in Lean, `bytes` needs
   `module` and excludes `lines`. The new `BYTES` problem says that a range
   ends at or before its start. Annotations valid under 1.0 stay valid.
+- An end may give `transcription`, the text of the part that it selects as the
+  document gives it, such as a theorem's statement copied from a PDF, so that a
+  reader can compare the two sides without opening the document. It selects
+  nothing: unlike a quote, it is never matched against the document.
+  Annotations valid under 1.0 stay valid.
 
 ## 1.0.2 (2026-11-05)
 

@@ -259,7 +259,8 @@ class TestEnds(unittest.TestCase):
                  ("sha256", "0" * 64), ("citation", {"id": "x", "type": "book"}),
                  ("citation", {"id": "a", "type": "not-a-csl-type", "URL": "a b", "author": [1], "issued": None}),
                  ("identifiers", {}), ("identifiers", {"doi": "10.0000/x", "100%": "x", "α": " "}),
-                 ("title", "α"), ("role", "uses"), ("extensions", {}), ("extensions", {"x.y": None})]
+                 ("title", "α"), ("role", "uses"), ("transcription", "Soit $G$ un groupe fini."),
+                 ("transcription", " "), ("extensions", {}), ("extensions", {"x.y": None})]
         for key, value in valid:
             doc = document()
             doc["subject"][0][key] = value
@@ -276,6 +277,8 @@ class TestEnds(unittest.TestCase):
                    ("identifiers", {"a\u2066": "x"}), ("identifiers", {"doi": 1}), ("identifiers", {"doi": ""}),
                    ("identifiers", {"doi": None}), ("identifiers", []), ("identifiers", "Q1"),
                    ("title", ""), ("title", None), ("title", 1), ("role", ""), ("role", ["states"]),
+                   ("transcription", ""), ("transcription", None), ("transcription", ["a"]),
+                   ("transcription", {"exact": "a"}),
                    ("extensions", []), ("extensions", None), ("extensions", "x"), ("extensions", {"": 1})]
         for key, value in invalid:
             doc = document()
