@@ -330,7 +330,7 @@ footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
   var q = DEFS.quote, qopt = Object.keys(q.properties).filter(function (k) { return !badge(q, k); });
   set('quote-value', 'Object with the text to match in ' + list(q.required.map(function (k) { return kb(code(k), REQ); })) +
     ' and optional surrounding text in ' + list(qopt.map(code)) + '.');
-  set('lines-value', code('[start, end]') + ' selects an inclusive range. ' + code('[n]') + ' selects the outermost item that starts on line n.');
+  set('lines-value', code('[start, end]') + ' selects an inclusive range. ' + code('[n]') + ' selects nothing: it says to look at line n.');
   set('bytes-value', code('[start, end]') + ' selects bytes start up to, not including, end, counting from 0, in a file pinned by ' + code('sha256') + ' or ' + code('version') + '.');
 
   // 5. Files, with folder defaults and the end template.
