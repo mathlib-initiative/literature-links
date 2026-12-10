@@ -12,10 +12,10 @@
       "type": "lean",
       "uri": "https://github.com/leanprover-community/mathlib4",
       "version": "v4.33.0",
-      "location": { "module": "Mathlib.Algebra.Ring.Parity", "lines": [346] }
+      "location": { "module": "Mathlib.Algebra.Ring.Parity", "lines": [346, 347] }
     }
   ],
   "relation": "exactMatch",
   "kind": "exercise",
-  "note": "An example has no name, so the object selects it by the line it starts on. It states that for natural numbers m and n with m even, n + 3 is odd exactly when m ^ 2 + m + n is even."
+  "note": "An example has no name, so the object selects it by its lines. It states that for natural numbers m and n with m even, n + 3 is odd exactly when m ^ 2 + m + n is even."
 }
