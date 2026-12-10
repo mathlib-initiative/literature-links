@@ -3,6 +3,7 @@ Copyright (c) 2026 Jack McCarthy. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jack McCarthy
 -/
+import Batteries.Tactic.Alias
 import Lake.CLI.Main
 import Lean.Data.Json.Elab
 import Lean.Data.Position
@@ -47,7 +48,7 @@ A citation is one of the following.
   address of its DOI, arXiv identifier, zbMATH number or MathSciNet number. An entry that has none
   of these is at its item of the bibliography page `--bibliography`. The object is the
   declaration, or the module when the citation is in a module docstring. The annotation's `id` is
-  `key`.
+  `key`. The docstring that `alias` copies from its target is not read.
 
   The text may give a location in the work, in the format of `docs/references.bib`,
   `Author, *Title* (location)`: the location is what the parentheses that end the text hold, when
@@ -591,6 +592,8 @@ def citations (env : Environment) (roots : List Name) (bib : Std.HashMap String 
       for (key, text) in bracketCites bib doc.doc do
         found := found.push ⟨name, none, key, citedLocation text ['*', '_']⟩
     for (decl, doc) in docStringExt.getModuleEntries (level := .server) env idx do
+      if (Batteries.Tactic.Alias.aliasExt.find? (level := .server) env decl).any
+          (doc.startsWith ·.toString) then continue
       let decl := (privateToUserName decl).toString
       if hasRoleText doc then unread := unread.push s!"the docstring of `{decl}`"
       for (key, text) in bracketCites bib doc do
