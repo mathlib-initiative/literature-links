@@ -1,5 +1,6 @@
 module
 
+public import Batteries.Tactic.Alias
 public import Mathlib.Util.VersoRoles
 
 /-!
@@ -21,6 +22,11 @@ namespace FixtureBrackets
 
 /-- A statement of [Reader and van Writer, Theorem 2.3][testDoi]; see also [testDoi]. -/
 public theorem withText : True := trivial
+
+public alias withTextOld := withText -- the docstring it copies is not read
+
+/-- An alias's own docstring is read: [testArxiv]. -/
+public alias withTextAgain := withText
 
 /-- See [testZbl], Theorem 14, and [testOldArxiv]. -/
 theorem bare : True := trivial
