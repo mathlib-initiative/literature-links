@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The `mathlib citations` workflow exports Mathlib's citations every day with
+  `lean/mathlib-citations.sh` to the branch `mathlib-citations`.
 - The repository is a Lake package with `export_citations`, in `lean/`, which
   writes the citations of a Lean project that depends on Mathlib as
   annotations: the bibliography citations in its docstrings and its

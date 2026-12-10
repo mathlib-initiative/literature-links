@@ -1,0 +1,44 @@
+name: mathlib citations
+
+# Every day, exports the citations of Mathlib master and commits them as citations.jsonl to the
+# branch mathlib-citations when they change, apart from the commit of Mathlib in each Lean end.
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      # The export requires the package from this checkout, and Lake cannot fetch from a shallow one.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install .
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lean/mathlib-citations.sh "$RUNNER_TEMP/citations.jsonl"
+      - run: literature-links validate "$RUNNER_TEMP/citations.jsonl"
+      - name: Commit citations.jsonl to mathlib-citations when it changes
+        run: |
+          new=$RUNNER_TEMP/citations.jsonl
+          strip() { jq -Sc 'del(.object[].version)' "$1"; }
+          git fetch -q origin mathlib-citations && git switch -q -c mathlib-citations FETCH_HEAD ||
+            git switch -q --orphan mathlib-citations
+          [ -f citations.jsonl ] && cmp -s <(strip citations.jsonl) <(strip "$new") && exit 0
+          cp "$new" citations.jsonl && git add citations.jsonl
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update Mathlib's citations (mathlib4@$(head -1 "$new" | jq -r '.object[0].version'))"
+          git push -q origin HEAD:refs/heads/mathlib-citations
