@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-11)
 
 - The repository is a Lake package with `export_citations`, in `lean/`, which
   writes the citations of a Lean project that depends on Mathlib as

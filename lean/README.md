@@ -22,14 +22,14 @@ Add this repository to the project's `lakefile.toml`:
 [[require]]
 name = "literature-links"
 git = "https://github.com/mathlib-initiative/literature-links"
-rev = "main"
+rev = "v1.1.0"
 ```
 
 or to its `lakefile.lean`:
 
 ```lean
 require «literature-links» from git
-  "https://github.com/mathlib-initiative/literature-links" @ "main"
+  "https://github.com/mathlib-initiative/literature-links" @ "v1.1.0"
 ```
 
 Run `lake update literature-links` once. It adds the package and leaves the project's Lean,
