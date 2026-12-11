@@ -73,7 +73,9 @@ lake exe export_citations > export.log 2>&1 || { cat export.log; fail "the expor
 cat export.log
 grep -qF 'warning: `testDoi` has no place `Theorem 2.3`' export.log ||
   fail "the export does not warn about the location that has no place"
-sed "s/0000000000000000000000000000000000000000/$(git rev-parse HEAD)/" expected.jsonl |
-  cmp - citations.jsonl ||
-  { echo "FAILED: the export is not expected.jsonl at the commit of HEAD"; cat citations.jsonl; exit 1; }
+cmp expected.jsonl citations.jsonl &&
+  sed "s/0000000000000000000000000000000000000000/$(git rev-parse HEAD)/" \
+    "$root/lean/test/downstream/_defaults.json" | cmp - _defaults.json ||
+  { echo "FAILED: the export is not expected.jsonl, and _defaults.json at the commit of HEAD"
+    cat citations.jsonl _defaults.json; exit 1; }
 echo "lean/test/downstream.sh: a project with Mathlib $mathlib on $toolchain exports its citations"

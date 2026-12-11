@@ -82,8 +82,9 @@ lake build
 lake exe export_citations
 ```
 
-This writes one annotation for each citation to `citations.jsonl`. The project needs Lean v4.36.0
-or later. See [`export_citations`](lean/README.md).
+This writes one annotation for each citation to `citations.jsonl`, and what their Lean ends
+share to `_defaults.json`. The project needs Lean v4.36.0 or later.
+See [`export_citations`](lean/README.md).
 
 ## Documentation
 

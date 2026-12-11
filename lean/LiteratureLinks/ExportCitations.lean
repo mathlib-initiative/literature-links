@@ -37,7 +37,9 @@ Mathlib that a project requires:
       --bib .lake/packages/mathlib/docs/references.bib \
       --bibliography https://leanprover-community.github.io/mathlib4_docs/references.html Mathlib
 
-The annotations go to `FILE` (default `citations.jsonl`), sorted by `id`, then by declaration.
+The annotations go to `FILE` (default `citations.jsonl`), sorted by `id`, then by declaration,
+and the `type`, `uri` and `version` that every Lean end shares go to the `_defaults.json` beside
+`FILE`, which the export replaces and which applies to every annotation file in that folder.
 
 A citation is one of the following.
 
@@ -839,14 +841,13 @@ line. -/
 abbrev Line := String × String × String
 
 /-- The Lean end of an annotation: the declaration `decl?` of the module `module`, or all of the
-module, at `commit` of `repo`. -/
-def leanEnd (repo commit module : String) (decl? : Option String) : Json :=
-  json% { type : "lean", uri : $(repo), version : $(commit),
-    location : $(Json.mkObj <| opt "declaration" decl? ++ [("module", toJson module)]) }
+module, in the repository and at the commit of `_defaults.json`. -/
+def leanEnd (module : String) (decl? : Option String) : Json :=
+  json% { location : $(Json.mkObj <| opt "declaration" decl? ++ [("module", toJson module)]) }
 
 /-- The annotation of the cross-reference tag `tag` of the module `module`. Its `title` is the
 text of the link that the tag adds to the docstring, and its `note` is the tag's comment. -/
-def tagLine (repo commit module : String) (tag : Mathlib.CrossRef.Tag) : Line :=
+def tagLine (module : String) (tag : Mathlib.CrossRef.Tag) : Line :=
   let db := tag.database
   let decl := (privateToUserName tag.declName).toString
   let id := s!"{db.shortName}:{tag.tag}"
@@ -854,7 +855,7 @@ def tagLine (repo commit module : String) (tag : Mathlib.CrossRef.Tag) : Line :=
     title : $(s!"{db.label} {tag.tag}"),
     identifiers : $(Json.mkObj [(db.shortName, toJson tag.tag)]) }
   let annotation := json% { id : $(id), subject : [$(subject)],
-    object : [$(leanEnd repo commit module (some decl))] }
+    object : [$(leanEnd module (some decl))] }
   (id, decl, (annotation.mergeObj <| Json.mkObj <|
     opt "note" (some tag.comment |>.filter (!·.isEmpty))).compress)
 
@@ -875,13 +876,13 @@ def BibEntry.whereabouts (e : BibEntry) (page? : Option String) : Option (List (
 location when the citation gives one. The location is then the `title` of the subject or, when it
 is one of `places`, the subject is that of the place. It is an error if the entry has a malformed
 identifier, or has no address when there is no bibliography page `page?` and no place. -/
-def bibLine (repo commit : String) (page? : Option String) (places : Places) (e : BibEntry)
+def bibLine (page? : Option String) (places : Places) (e : BibEntry)
     (c : BibCitation) : Except String Line := do
   discard e.identifiers
   let id := if c.location.isEmpty then e.key else s!"{e.key}:{c.location}"
   if let some place := if c.location.isEmpty then none else places[(e.key, c.location)]? then
     let annotation := json% { id : $(id), subject : $(Json.arr (placedSubject e place)),
-      object : [$(leanEnd repo commit c.module c.decl?)] }
+      object : [$(leanEnd c.module c.decl?)] }
     return (id, c.decl?.getD c.module, (annotation.mergeObj (Json.mkObj place.kept)).compress)
   let some whereabouts := e.whereabouts page?
     | throw s!"the entry `{e.key}` has no `url`, `doi`, `zbl`, `mrnumber` or arXiv `eprint`, and \
@@ -890,7 +891,7 @@ def bibLine (repo commit : String) (page? : Option String) (places : Places) (e 
     opt "title" (some c.location |>.filter (!·.isEmpty)) ++
     if e.otherIdentifiers.isEmpty then [] else [("identifiers", Json.mkObj e.otherIdentifiers)]
   return (id, c.decl?.getD c.module, (json% { id : $(id), subject : [$(subject)],
-    object : [$(leanEnd repo commit c.module c.decl?)] }).compress)
+    object : [$(leanEnd c.module c.decl?)] }).compress)
 
 /-- The annotations of the citations `c`, one JSON line each, sorted by `id`, then by declaration,
 and the warnings, where `bib` has the entries of the BibTeX file `bibFile`. Every problem is
@@ -898,7 +899,7 @@ reported, and then nothing is exported. A place none of whose works is an entry 
 citation could use it. A citation that gives a location which is none of `places`, of a work that
 has places, is a warning, or a problem when `requirePlaces` holds. -/
 def annotations (c : Citations) (bib : Std.HashMap String BibEntry) (bibFile : System.FilePath)
-    (page? : Option String) (places : Places) (requirePlaces : Bool) (repo commit : String) :
+    (page? : Option String) (places : Places) (requirePlaces : Bool) :
     Except String (Array String × Array String) := do
   let mut errors := c.unread.map (· ++ " has the text of a `{cite}` role, and is not a Verso \
     docstring, so the role is not read")
@@ -912,9 +913,9 @@ def annotations (c : Citations) (bib : Std.HashMap String BibEntry) (bibFile : S
     unless keys.any bib.contains do
       let keys := ", ".intercalate ((keys.qsort (· < ·)).toList.eraseDups.map (s!"`{·}`"))
       errors := errors.push s!"{source} is a place of {keys}, and `{bibFile}` has no such entry"
-  let mut lines := c.tags.map fun (module, tag) => tagLine repo commit module tag
+  let mut lines := c.tags.map fun (module, tag) => tagLine module tag
   for b in c.bib do
-    match bib[b.key]?.map (bibLine repo commit page? places · b) with
+    match bib[b.key]?.map (bibLine page? places · b) with
     | none => errors := errors.push s!"`{bibFile}` has no entry `{b.key}`, cited in {b.site}"
     | some (.error msg) => errors := errors.push msg
     | some (.ok line) => lines := lines.push line
@@ -1054,9 +1055,11 @@ def main (args : List String) : IO UInt32 := do
       throw <| .userError s!"{e}\nthe export reads the modules as they are built: run `lake build`"
     let roots := (modules.map Name.getRoot).eraseDups
     let (lines, warnings) ← IO.ofExcept <| annotations (citations env roots bib) bib
-      bibFile a.bibliography places a.requirePlaces repo commit
+      bibFile a.bibliography places a.requirePlaces
     for warning in warnings do IO.eprintln s!"warning: {warning}"
     IO.FS.writeFile a.out (String.join (lines.toList.map (· ++ "\n")))
+    let defaults := json% { object : { type : "lean", uri : $(repo), version : $(commit) } }
+    IO.FS.writeFile (outDir / defaultsName) (defaults.compress ++ "\n")
     IO.println s!"Wrote {lines.size} Literature Links annotations to {a.out}: the citations of \
       {", ".intercalate (roots.map (·.toString))} at {commit} of {repo}"
     return 0

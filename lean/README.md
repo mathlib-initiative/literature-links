@@ -40,7 +40,8 @@ the project's root, after `lake build`:
 lake exe export_citations
 ```
 
-This writes `citations.jsonl`, or the file that `--out` names, and
+This writes `citations.jsonl`, or the file that `--out` names, with what its Lean ends share in
+[`_defaults.json`](../docs/spec.md#folder-defaults) beside it, and
 [`literature-links validate`](../docs/tools.md) checks it. It exports the Lean libraries that
 `lake build` builds, at the commit of `HEAD`, and takes the repository's address from the git
 remote `origin`. Module names, `--commit COMMIT` and `--repo URL` give others. `--bib FILE` names

@@ -60,7 +60,9 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: mathlib-citations
-          path: citations.jsonl
+          path: |
+            citations.jsonl
+            _defaults.json
 
   downstream:
     name: a project that requires the package (${{ matrix.name }})
