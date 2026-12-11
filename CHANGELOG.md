@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The relation `isCitedBy` is recommended: the object cites the subject.
+  `export_citations` gives it to every bibliography citation.
+
 ## 1.1.0 (2026-12-11)
 
 - The repository is a Lake package with `export_citations`, in `lean/`, which

@@ -49,8 +49,9 @@ A citation is one of the following.
   annotation is the work: the entry as a CSL-JSON `citation`, at the entry's `url` or else the
   address of its DOI, arXiv identifier, zbMATH number or MathSciNet number. An entry that has none
   of these is at its item of the bibliography page `--bibliography`. The object is the
-  declaration, or the module when the citation is in a module docstring. The annotation's `id` is
-  `key`. The docstring that `alias` copies from its target is not read.
+  declaration, or the module when the citation is in a module docstring, and the `relation` is
+  `isCitedBy`. The annotation's `id` is `key`. The docstring that `alias` copies from its target is
+  not read.
 
   The text may give a location in the work, in the format of `docs/references.bib`,
   `Author, *Title* (location)`: the location is what the parentheses that end the text hold, when
@@ -882,7 +883,7 @@ def bibLine (page? : Option String) (places : Places) (e : BibEntry)
   let id := if c.location.isEmpty then e.key else s!"{e.key}:{c.location}"
   if let some place := if c.location.isEmpty then none else places[(e.key, c.location)]? then
     let annotation := json% { id : $(id), subject : $(Json.arr (placedSubject e place)),
-      object : [$(leanEnd c.module c.decl?)] }
+      object : [$(leanEnd c.module c.decl?)], relation : "isCitedBy" }
     return (id, c.decl?.getD c.module, (annotation.mergeObj (Json.mkObj place.kept)).compress)
   let some whereabouts := e.whereabouts page?
     | throw s!"the entry `{e.key}` has no `url`, `doi`, `zbl`, `mrnumber` or arXiv `eprint`, and \
@@ -891,7 +892,7 @@ def bibLine (page? : Option String) (places : Places) (e : BibEntry)
     opt "title" (some c.location |>.filter (!·.isEmpty)) ++
     if e.otherIdentifiers.isEmpty then [] else [("identifiers", Json.mkObj e.otherIdentifiers)]
   return (id, c.decl?.getD c.module, (json% { id : $(id), subject : [$(subject)],
-    object : [$(leanEnd c.module c.decl?)] }).compress)
+    object : [$(leanEnd c.module c.decl?)], relation : "isCitedBy" }).compress)
 
 /-- The annotations of the citations `c`, one JSON line each, sorted by `id`, then by declaration,
 and the warnings, where `bib` has the entries of the BibTeX file `bibFile`. Every problem is
