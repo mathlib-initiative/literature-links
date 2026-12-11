@@ -13,6 +13,8 @@
   work that was read, its page and a quote. A citation of a location that is a
   place is exported with the subject of the place.
 - `export_citations` skips the docstring that `alias` copies from the target.
+- `export_citations` writes the `type`, `uri` and `version` that every Lean end
+  shares to the `_defaults.json` beside the file that it writes.
 - `lines` as `[n]` selects nothing: it says where to look, and the end is what
   the rest of its location selects. An annotation that gave `[n]` for an item
   now means the whole declaration, module or file; `[start, end]` selects one.

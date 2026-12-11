@@ -23,6 +23,11 @@ run() {
     > "$tmp/log" 2>&1
 }
 fail() { echo "FAILED: $1"; cat "$tmp/log"; exit 1; }
+# the export is expected.jsonl, beside the `_defaults.json` of this folder at the commit $1
+exported() {
+  cmp "$tmp/out.jsonl" expected.jsonl &&
+    sed "s/$commit/${1:-$commit}/" _defaults.json | cmp - "$tmp/_defaults.json"
+}
 
 cd "$root/lean/test"
 # the build checks the keys of the roles against `docs/references.bib` of this folder, and has
@@ -38,7 +43,7 @@ done
 # roles, brackets and tags, with a location only from `Author, *Title* (location)`, sorted; a
 # location that is a place of `docs/literature-links/places` is exported as the place
 run --bibliography $page Fixture FixtureBrackets || fail "the export stops"
-cmp "$tmp/out.jsonl" expected.jsonl || fail "the export is not expected.jsonl"
+exported || fail "the export is not expected.jsonl and _defaults.json"
 # the export warns about each location that the places of its work lack, and about no other
 [ "$(grep -c '^warning: ' "$tmp/log")" = 4 ] || fail "the export does not give four warnings"
 for site in 'Lemma 2`, cited in the docstring of `FixtureBrackets.otherForms`' \
@@ -64,7 +69,7 @@ grep -q '^usage: ' "$tmp/log" || fail "the command does not print its usage"
 # page and without what it has of a user, and the commit of `HEAD`
 git init -q "$tmp/repo"
 git -C "$tmp/repo" -c user.name=test -c user.email=test@example.com commit -q --allow-empty -m test
-sed "s/$commit/$(git -C "$tmp/repo" rev-parse HEAD)/" expected.jsonl > "$tmp/expected.jsonl"
+head=$(git -C "$tmp/repo" rev-parse HEAD)
 # the export from `$tmp/repo`, with the arguments $@; the folder of places is the one beside the
 # BibTeX file
 inRepo() {
@@ -76,7 +81,7 @@ for remote in git@example.com:fixture.git ssh://git@example.com:2222/fixture.git
     https://user:password@example.com/fixture; do
   git -C "$tmp/repo" remote remove origin 2> /dev/null || true
   git -C "$tmp/repo" remote add origin "$remote"
-  inRepo && cmp "$tmp/out.jsonl" "$tmp/expected.jsonl" ||
+  inRepo && exported $head ||
     fail "the export is not expected.jsonl with the remote $remote"
 done
 
@@ -98,7 +103,7 @@ bibStops() {
 git -C "$tmp/repo" remote set-url origin "$tmp/elsewhere"
 if inRepo; then fail "the export takes a folder as the repository's address"; fi
 grep -qF 'give `--repo URL`' "$tmp/log" || fail "the export does not ask for --repo"
-inRepo --repo https://example.com/fixture && cmp "$tmp/out.jsonl" "$tmp/expected.jsonl" ||
+inRepo --repo https://example.com/fixture && exported $head ||
   fail "the export is not expected.jsonl with --repo and the commit of HEAD"
 if (cd "$tmp" && "$exe" --repo https://example.com/fixture Fixture > "$tmp/log" 2>&1); then
   fail "the export finds a commit where there is none"

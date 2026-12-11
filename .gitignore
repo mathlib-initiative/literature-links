@@ -9,4 +9,5 @@ _site/
 .DS_Store
 .lake/
 /citations.jsonl
+/_defaults.json
 /lake-manifest.json
