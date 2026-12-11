@@ -230,6 +230,7 @@ footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
     ['narrowMatch', 'the subject is more general'],
     ['relatedMatch', 'related in another way, such as a lemma the proof uses', 'pdf-region.jsonl'],
     ['hasPart', 'the object states one part of the subject', 'has-part.json'],
+    ['isCitedBy', 'the object cites the subject'],
     ['noMatch', 'checked absence: the object, usually a project at a ' + code('version') + ', was searched and holds no counterpart', 'checked-absence.json']
   ];
   var SUGGESTED = '<div class="kl"><div class="grp"><span class="lbl">suggested, or any other nonempty string</span>' + RELATIONS.map(function (r) {

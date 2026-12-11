@@ -101,6 +101,7 @@ recommended:
 | `narrowMatch` | The subject is more general, in the same sense |
 | `relatedMatch` | The sides are related in another way, such as a lemma the proof uses |
 | `hasPart` | The object states one part of the subject, such as one of several claims of a theorem or one clause of a definition |
+| `isCitedBy` | The object cites the subject, as a docstring cites a book, with no claim about how their statements relate |
 | `noMatch` | A [checked absence](#unlinked-passages-and-checked-absences): the object, typically a whole project at a `version`, was searched and holds no counterpart of the subject |
 
 The first five are the
@@ -112,9 +113,10 @@ the units of an integral domain is cyclic. An annotation whose subject says
 this of the multiplicative group of a field, and whose object is that
 declaration, is a `broadMatch`: every field is an integral domain.
 
-`hasPart` and `noMatch` are not SKOS values. `hasPart` has the direction of
-Dublin Core's [`hasPart`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/hasPart/)
-and Wikidata's [has part(s)](https://www.wikidata.org/wiki/Property:P527).
+`hasPart`, `isCitedBy` and `noMatch` are not SKOS values. `hasPart` has the
+direction of Dublin Core's [`hasPart`](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/hasPart/)
+and Wikidata's [has part(s)](https://www.wikidata.org/wiki/Property:P527), and
+`isCitedBy` that of CiTO's [`isCitedBy`](https://purl.org/spar/cito/isCitedBy).
 
 Since the relation holds between the sides as wholes, exporting an annotation
 pairwise, one statement for each pair of a subject end and an object end, as
