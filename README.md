@@ -58,7 +58,7 @@ your annotation folder. Both check the format offline. See the
 To install just the checker at a release tag:
 
 ```sh
-python -m pip install "git+https://github.com/mathlib-initiative/literature-links@v1.0.2"
+python -m pip install "git+https://github.com/mathlib-initiative/literature-links@v1.1.0"
 ```
 
 ## Export a Lean project's citations
@@ -71,7 +71,7 @@ the project's `lakefile.toml`:
 [[require]]
 name = "literature-links"
 git = "https://github.com/mathlib-initiative/literature-links"
-rev = "main"
+rev = "v1.1.0"
 ```
 
 Then run:
