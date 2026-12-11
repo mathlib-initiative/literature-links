@@ -86,6 +86,19 @@ checks the folder as the exporter reads it. The export stops on a place that nam
 the BibTeX file, or that has an end without a `type` or a `uri`. It warns about a location that
 the places of its work lack, and stops on it with `--require-places`.
 
+## Published exports
+
+These projects publish their export, `citations.jsonl` with its `_defaults.json`, where a reader
+can find it and pin it:
+
+| Project | Export |
+| --- | --- |
+| Mathlib, Archive and Counterexamples | [Deicyde/mathlib-citations](https://github.com/Deicyde/mathlib-citations), on `main`, each day a citation changes |
+
+To add a project, open a pull request that adds its row. Its export sits at an address that does
+not change, such as a commit or a release asset, under the project's licence, and its places give
+public addresses, not local paths.
+
 ## Tests
 
 `test/run.sh` runs the exporter on the modules of `test`, with the places of
