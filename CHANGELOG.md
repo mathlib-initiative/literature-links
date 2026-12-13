@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (2026-12-13)
 
 - The relation `isCitedBy` is recommended: the object cites the subject.
   `export_citations` gives it to every bibliography citation.
